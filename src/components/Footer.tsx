@@ -120,6 +120,9 @@ export function Footer({ onSelectCategory, onDownloadCatalogue }: FooterProps) {
             <h4 className="footer-heading">Trade &amp; Craft</h4>
             <ul className="footer-links">
               <li>
+                <a href="#manufacturing-facility">Manufacturing Facility</a>
+              </li>
+              <li>
                 <a href="#comfort-splendor">Comfort &amp; Splendor</a>
               </li>
               <li>
@@ -127,9 +130,6 @@ export function Footer({ onSelectCategory, onDownloadCatalogue }: FooterProps) {
               </li>
               <li>
                 <a href="#trade-enquiry">Architects &amp; Hospitality</a>
-              </li>
-              <li>
-                <a href="#trade-enquiry">Bulk Discount Tiers</a>
               </li>
             </ul>
           </div>

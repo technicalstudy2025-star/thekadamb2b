@@ -80,7 +80,7 @@ export function TradeEnquiry() {
   };
 
   return (
-    <section id="trade-enquiry" className="section section-white">
+    <section id="trade-enquiry" className="section section-grey">
       <div className="container enquiry-grid">
         <div>
           <p className="eyebrow">Architects, Designers &amp; Wholesale Buyers</p>

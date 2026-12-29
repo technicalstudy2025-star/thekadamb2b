@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { SLIDER_CATEGORIES } from '../data/catalogueData';
 
@@ -18,6 +18,13 @@ export function CategorySlider({ onOpenCategoryPage }: CategorySliderProps) {
   );
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [isPaused, setIsPaused] = useState<boolean>(false);
+  const [dragOffsetPx, setDragOffsetPx] = useState<number>(0);
+  const [isDragging, setIsDragging] = useState<boolean>(false);
+
+  const startXRef = useRef<number | null>(null);
+  const startYRef = useRef<number | null>(null);
+  const axisLockRef = useRef<'x' | 'y' | null>(null);
+  const didSwipeRef = useRef<boolean>(false);
 
   const totalCards = SLIDER_CATEGORIES.length;
   const maxIndex = Math.max(0, totalCards - visibleCards);
@@ -32,14 +39,14 @@ export function CategorySlider({ onOpenCategoryPage }: CategorySliderProps) {
     return () => window.removeEventListener('resize', onResize);
   }, [totalCards]);
 
-  // Auto-slide 1 card at a time smoothly across 5 / 3 / 2 slots
+  // Auto-slide 1 card at a time across 5 / 3 / 2 slots unless user is hovering/touching
   useEffect(() => {
-    if (isPaused || maxIndex === 0) return;
+    if (isPaused || isDragging || maxIndex === 0) return;
     const timer = window.setInterval(() => {
       setCurrentIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
     }, 3400);
     return () => window.clearInterval(timer);
-  }, [isPaused, maxIndex]);
+  }, [isPaused, isDragging, maxIndex]);
 
   const handlePrev = () => {
     setCurrentIndex((prev) => (prev <= 0 ? maxIndex : prev - 1));
@@ -47,6 +54,51 @@ export function CategorySlider({ onOpenCategoryPage }: CategorySliderProps) {
 
   const handleNext = () => {
     setCurrentIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
+  };
+
+  const beginSwipe = (clientX: number, clientY: number) => {
+    startXRef.current = clientX;
+    startYRef.current = clientY;
+    axisLockRef.current = null;
+    didSwipeRef.current = false;
+    setIsDragging(true);
+    setIsPaused(true);
+  };
+
+  const moveSwipe = (clientX: number, clientY: number) => {
+    if (startXRef.current === null || startYRef.current === null) return;
+    const dx = clientX - startXRef.current;
+    const dy = clientY - startYRef.current;
+
+    if (axisLockRef.current === null && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
+      axisLockRef.current = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+    }
+
+    if (axisLockRef.current === 'x') {
+      if (Math.abs(dx) > 8) {
+        didSwipeRef.current = true;
+      }
+      setDragOffsetPx(dx);
+    }
+  };
+
+  const endSwipe = () => {
+    if (startXRef.current === null) return;
+    const threshold = 42;
+    if (dragOffsetPx <= -threshold) {
+      handleNext();
+    } else if (dragOffsetPx >= threshold) {
+      handlePrev();
+    }
+    startXRef.current = null;
+    startYRef.current = null;
+    axisLockRef.current = null;
+    setDragOffsetPx(0);
+    setIsDragging(false);
+    window.setTimeout(() => {
+      didSwipeRef.current = false;
+      setIsPaused(false);
+    }, 60);
   };
 
   return (
@@ -62,8 +114,8 @@ export function CategorySlider({ onOpenCategoryPage }: CategorySliderProps) {
             <p className="eyebrow">Explore By Division</p>
             <h2 className="section-heading">Curated Product Categories</h2>
             <p className="section-subtitle">
-              Navigate our complete B2B furniture and lighting portfolio — click any division card
-              to open its full collection.
+              Swipe or use the arrows to browse our complete B2B furniture and lighting portfolio —
+              click any division card to open its full collection.
             </p>
           </div>
 
@@ -91,25 +143,56 @@ export function CategorySlider({ onOpenCategoryPage }: CategorySliderProps) {
           </div>
         </div>
 
-        <div className="slider-viewport">
+        <div
+          className={`slider-viewport ${isDragging ? 'is-dragging' : ''}`}
+          onTouchStart={(e) => {
+            if (e.touches.length === 1) {
+              beginSwipe(e.touches[0].clientX, e.touches[0].clientY);
+            }
+          }}
+          onTouchMove={(e) => {
+            if (e.touches.length === 1) {
+              moveSwipe(e.touches[0].clientX, e.touches[0].clientY);
+            }
+          }}
+          onTouchEnd={endSwipe}
+          onTouchCancel={endSwipe}
+          onMouseDown={(e) => {
+            if (e.button === 0) beginSwipe(e.clientX, e.clientY);
+          }}
+          onMouseMove={(e) => {
+            if (isDragging) moveSwipe(e.clientX, e.clientY);
+          }}
+          onMouseUp={endSwipe}
+          onMouseLeave={() => {
+            if (isDragging) endSwipe();
+          }}
+        >
           <div
             className="slider-track"
             style={{
               ['--visible-cards' as string]: visibleCards,
-              transform: `translate3d(-${(currentIndex * 100) / visibleCards}%, 0, 0)`,
+              transition: isDragging ? 'none' : undefined,
+              transform: `translate3d(calc(-${(currentIndex * 100) / visibleCards}% + ${dragOffsetPx}px), 0, 0)`,
             }}
           >
             {SLIDER_CATEGORIES.map((card) => (
               <div key={card.id} className="slider-item">
                 <button
                   type="button"
-                  onClick={() =>
-                    onOpenCategoryPage(card.targetCategoryId, card.targetSubcategoryId)
-                  }
+                  onClick={() => {
+                    if (didSwipeRef.current) return;
+                    onOpenCategoryPage(card.targetCategoryId, card.targetSubcategoryId);
+                  }}
                   className="cat-slide-card"
                 >
                   <div className="cat-slide-img">
-                    <img src={card.image} alt={card.title} loading="lazy" />
+                    <img
+                      src={card.image}
+                      alt={card.title}
+                      loading="lazy"
+                      draggable={false}
+                    />
                   </div>
                   <div className="cat-slide-body">
                     <span className="cat-slide-kicker">{card.kicker}</span>

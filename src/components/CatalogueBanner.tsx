@@ -6,7 +6,7 @@ interface CatalogueBannerProps {
 
 export function CatalogueBanner({ onDownloadCatalogue }: CatalogueBannerProps) {
   return (
-    <section className="section section-grey">
+    <section className="section section-white">
       <div className="container">
         <div className="catalogue-banner">
           <div>

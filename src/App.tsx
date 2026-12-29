@@ -6,9 +6,11 @@ import { CategorySlider } from './components/CategorySlider';
 import { CategoryShowcaseSection } from './components/CategoryShowcaseSection';
 import { CategoryPageView } from './components/CategoryPageView';
 import { EditorialDetails } from './components/EditorialDetails';
+import { ManufacturingSection } from './components/ManufacturingSection';
 import { CatalogueBanner } from './components/CatalogueBanner';
 import { TradeEnquiry } from './components/TradeEnquiry';
 import { Footer } from './components/Footer';
+import { WhatsAppFloat } from './components/WhatsAppFloat';
 import { KadambLogo } from './components/Logo';
 import { CATEGORY_TREE } from './data/catalogueData';
 import { detectAutomatedClient, recordAndCheckBurstLimit } from './utils/botShield';
@@ -155,6 +157,7 @@ export function App() {
           ))}
 
           <EditorialDetails onDownloadCatalogue={handleDownloadCatalogue} />
+          <ManufacturingSection />
           <CatalogueBanner onDownloadCatalogue={handleDownloadCatalogue} />
           <TradeEnquiry />
         </main>
@@ -164,6 +167,7 @@ export function App() {
         onSelectCategory={(catId) => handleOpenCategoryPage(catId)}
         onDownloadCatalogue={handleDownloadCatalogue}
       />
+      <WhatsAppFloat />
     </div>
   );
 }
