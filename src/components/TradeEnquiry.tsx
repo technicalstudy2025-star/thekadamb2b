@@ -239,6 +239,7 @@ export function TradeEnquiry({ sectionId = 'contact', tone = 'grey' }: TradeEnqu
                       onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                     >
                       <option>Full Catalogue (All Divisions)</option>
+                      <option>Interior Design &amp; Modular Kitchens</option>
                       <option>Tables (Bedside, Dining, Coffee, Console, Study)</option>
                       <option>Chairs (Dining, Lounge, Accent, Study)</option>
                       <option>Beds (King Size, Queen Size, Poster, Storage)</option>

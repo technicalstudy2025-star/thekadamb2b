@@ -7,6 +7,7 @@ import { CategoryShowcaseSection } from './components/CategoryShowcaseSection';
 import { CategoryPageView } from './components/CategoryPageView';
 import { ContactPageView } from './components/ContactPageView';
 import { EditorialDetails } from './components/EditorialDetails';
+import { InteriorDesignSection } from './components/InteriorDesignSection';
 import { ManufacturingSection } from './components/ManufacturingSection';
 import { CatalogueBanner } from './components/CatalogueBanner';
 import { TradeEnquiry } from './components/TradeEnquiry';
@@ -182,9 +183,10 @@ export function App() {
           ))}
 
           <EditorialDetails onDownloadCatalogue={handleDownloadCatalogue} />
+          <InteriorDesignSection onDownloadCatalogue={handleDownloadCatalogue} />
           <ManufacturingSection />
           <CatalogueBanner onDownloadCatalogue={handleDownloadCatalogue} />
-          <TradeEnquiry sectionId="contact" tone="grey" />
+          <TradeEnquiry sectionId="contact" tone="white" />
         </main>
       )}
 

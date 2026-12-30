@@ -3,7 +3,7 @@ import { CONTACT_INFO } from '../data/contactInfo';
 
 export function ManufacturingSection() {
   return (
-    <section id="manufacturing-facility" className="section section-grey">
+    <section id="manufacturing-facility" className="section section-white">
       <div className="container">
         <div className="split-grid" style={{ marginBottom: '42px' }}>
           <div>

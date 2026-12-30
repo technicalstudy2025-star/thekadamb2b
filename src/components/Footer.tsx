@@ -141,6 +141,15 @@ export function Footer({
               <li>
                 <button
                   type="button"
+                  onClick={() => onNavigateHome('interior-design')}
+                  style={{ background: 'none', border: 'none', padding: 0, color: 'inherit', fontSize: 'inherit' }}
+                >
+                  Interior Design &amp; Kitchens
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
                   onClick={() => onNavigateHome('manufacturing-facility')}
                   style={{ background: 'none', border: 'none', padding: 0, color: 'inherit', fontSize: 'inherit' }}
                 >

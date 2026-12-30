@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, Download, Menu, X } from 'lucide-react';
+import { Download, Menu, X } from 'lucide-react';
 import { KadambLogo } from './Logo';
 
 interface HeaderProps {
@@ -33,7 +33,7 @@ export function Header({
           aria-label="The Kadamb Home"
           style={{ background: 'transparent', border: 'none', padding: 0, textAlign: 'left' }}
         >
-          <KadambLogo size="md" />
+          <KadambLogo size="sm" />
         </button>
 
         <nav className="header-nav" aria-label="Primary Navigation">
@@ -75,6 +75,13 @@ export function Header({
           <button
             type="button"
             className="nav-link"
+            onClick={() => onNavigateHome('interior-design')}
+          >
+            Interior Design
+          </button>
+          <button
+            type="button"
+            className="nav-link"
             onClick={() => onNavigateHome('manufacturing-facility')}
           >
             Manufacturing Facility
@@ -98,14 +105,6 @@ export function Header({
               <Download size={12} />
             </span>
             Catalogue PDF
-          </button>
-          <button
-            type="button"
-            onClick={onOpenContactPage}
-            className="btn btn-primary btn-sm"
-          >
-            Contact Us
-            <ArrowUpRight size={14} color="#d7be84" />
           </button>
         </div>
 
@@ -164,6 +163,14 @@ export function Header({
           type="button"
           className="nav-link"
           style={{ textAlign: 'left' }}
+          onClick={() => handleNavClick(() => onNavigateHome('interior-design'))}
+        >
+          Interior Design &amp; Modular Kitchen
+        </button>
+        <button
+          type="button"
+          className="nav-link"
+          style={{ textAlign: 'left' }}
           onClick={() => handleNavClick(() => onNavigateHome('manufacturing-facility'))}
         >
           Manufacturing Facility
@@ -174,7 +181,7 @@ export function Header({
           style={{ textAlign: 'left' }}
           onClick={() => handleNavClick(onOpenContactPage)}
         >
-          Contact Us
+          Contact
         </button>
         <button
           type="button"
