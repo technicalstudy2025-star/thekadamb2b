@@ -86,7 +86,7 @@ function setSecurityHeaders(res) {
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
   res.setHeader(
     'Content-Security-Policy',
-    "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self';",
+    "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; frame-src https://maps.google.com https://www.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';",
   );
 }
 
@@ -171,7 +171,7 @@ export function createGatewayServer() {
       return;
     }
 
-    // 4. B2B Trade Enquiry API with IP flood ban, honeypot & timing check
+    // 4. Trade Enquiry API with IP flood ban, honeypot & timing check
     if (isEnquiry && req.method === 'POST') {
       if (recordWindow(`enq:${ip}`, WINDOW_MS, ENQUIRY_LIMIT)) {
         banIp(ip);
@@ -229,6 +229,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   server.requestTimeout = 10_000;
   server.headersTimeout = 5_000;
   server.listen(PORT, HOST, () => {
-    console.log(`The Kadamb B2B Security Gateway listening on http://${HOST}:${PORT}`);
+    console.log(`The Kadamb Security Gateway listening on http://${HOST}:${PORT}`);
   });
 }

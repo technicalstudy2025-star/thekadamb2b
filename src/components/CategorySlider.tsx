@@ -114,7 +114,7 @@ export function CategorySlider({ onOpenCategoryPage }: CategorySliderProps) {
             <p className="eyebrow">Explore By Division</p>
             <h2 className="section-heading">Curated Product Categories</h2>
             <p className="section-subtitle">
-              Swipe or use the arrows to browse our complete B2B furniture and lighting portfolio —
+              Swipe or use the arrows to browse our complete furniture and lighting portfolio —
               click any division card to open its full collection.
             </p>
           </div>

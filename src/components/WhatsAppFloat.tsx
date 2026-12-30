@@ -1,14 +1,11 @@
-// Set your business WhatsApp number with country code (e.g., '9198XXXXXXXX')
-const WHATSAPP_BUSINESS_NUMBER = '';
+import { CONTACT_INFO } from '../data/contactInfo';
 
 export function WhatsAppFloat() {
   const prefilledText = encodeURIComponent(
-    'Hello The Kadamb B2B Team, I would like to request your B2B trade catalogue and bulk order details.',
+    'Hello The Kadamb Team, I would like to request your furniture & lighting catalogue and enquiry details.',
   );
 
-  const href = WHATSAPP_BUSINESS_NUMBER
-    ? `https://wa.me/${WHATSAPP_BUSINESS_NUMBER}?text=${prefilledText}`
-    : `https://wa.me/?text=${prefilledText}`;
+  const href = `https://wa.me/${CONTACT_INFO.whatsappDigits}?text=${prefilledText}`;
 
   return (
     <a
@@ -16,8 +13,8 @@ export function WhatsAppFloat() {
       target="_blank"
       rel="noopener noreferrer"
       className="whatsapp-float"
-      aria-label="Chat with The Kadamb B2B Team on WhatsApp"
-      title="Chat on WhatsApp"
+      aria-label="Chat with The Kadamb on WhatsApp"
+      title={`WhatsApp: ${CONTACT_INFO.phoneDisplay}`}
     >
       <span className="whatsapp-float-icon" aria-hidden="true">
         <svg
@@ -37,7 +34,7 @@ export function WhatsAppFloat() {
           />
         </svg>
       </span>
-      <span className="whatsapp-float-label">WhatsApp B2B</span>
+      <span className="whatsapp-float-label">WhatsApp</span>
     </a>
   );
 }

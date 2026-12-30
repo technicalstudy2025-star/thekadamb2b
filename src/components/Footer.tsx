@@ -1,26 +1,45 @@
-import { Download } from 'lucide-react';
+import { Download, Mail, MapPin, Phone } from 'lucide-react';
+import { CONTACT_INFO } from '../data/contactInfo';
 import { KadambLogo } from './Logo';
 
 interface FooterProps {
   onSelectCategory: (categoryId: string) => void;
+  onNavigateHome: (sectionId?: string) => void;
+  onOpenContactPage: () => void;
   onDownloadCatalogue: () => void;
 }
 
-export function Footer({ onSelectCategory, onDownloadCatalogue }: FooterProps) {
-  const openCategory = (categoryId: string) => {
-    onSelectCategory(categoryId);
-  };
-
+export function Footer({
+  onSelectCategory,
+  onNavigateHome,
+  onOpenContactPage,
+  onDownloadCatalogue,
+}: FooterProps) {
   return (
     <footer className="site-footer">
       <div className="container">
         <div className="footer-grid">
           <div>
-            <KadambLogo />
-            <p style={{ marginTop: '16px', fontSize: '13.5px', maxWidth: '320px' }}>
-              A dedicated B2B furniture, heritage almirah, and decorative lighting atelier serving
-              architects, boutique hospitality, and design showrooms across India and abroad.
+            <KadambLogo size="lg" />
+            <p style={{ marginTop: '16px', fontSize: '13.5px', maxWidth: '340px' }}>
+              A handcrafted furniture, heritage almirah, and architectural lighting atelier serving
+              interior architects, boutique hospitality, and curated residences across India and
+              abroad.
             </p>
+            <div className="footer-contact-list">
+              <div>
+                <MapPin size={14} color="#8f6b28" />
+                <span>{CONTACT_INFO.address}</span>
+              </div>
+              <div>
+                <Phone size={14} color="#8f6b28" />
+                <a href={CONTACT_INFO.phoneHref}>{CONTACT_INFO.phoneDisplay}</a>
+              </div>
+              <div>
+                <Mail size={14} color="#8f6b28" />
+                <a href={`mailto:${CONTACT_INFO.email}`}>{CONTACT_INFO.email}</a>
+              </div>
+            </div>
             <button
               type="button"
               onClick={onDownloadCatalogue}
@@ -38,7 +57,7 @@ export function Footer({ onSelectCategory, onDownloadCatalogue }: FooterProps) {
               <li>
                 <button
                   type="button"
-                  onClick={() => openCategory('tables')}
+                  onClick={() => onSelectCategory('tables')}
                   style={{ background: 'none', border: 'none', padding: 0, color: 'inherit', fontSize: 'inherit' }}
                 >
                   Bedside &amp; Lamp Tables
@@ -47,7 +66,7 @@ export function Footer({ onSelectCategory, onDownloadCatalogue }: FooterProps) {
               <li>
                 <button
                   type="button"
-                  onClick={() => openCategory('tables')}
+                  onClick={() => onSelectCategory('tables')}
                   style={{ background: 'none', border: 'none', padding: 0, color: 'inherit', fontSize: 'inherit' }}
                 >
                   Dining &amp; Coffee Tables
@@ -56,7 +75,7 @@ export function Footer({ onSelectCategory, onDownloadCatalogue }: FooterProps) {
               <li>
                 <button
                   type="button"
-                  onClick={() => openCategory('tables')}
+                  onClick={() => onSelectCategory('tables')}
                   style={{ background: 'none', border: 'none', padding: 0, color: 'inherit', fontSize: 'inherit' }}
                 >
                   Console &amp; Study Tables
@@ -65,7 +84,7 @@ export function Footer({ onSelectCategory, onDownloadCatalogue }: FooterProps) {
               <li>
                 <button
                   type="button"
-                  onClick={() => openCategory('chairs')}
+                  onClick={() => onSelectCategory('chairs')}
                   style={{ background: 'none', border: 'none', padding: 0, color: 'inherit', fontSize: 'inherit' }}
                 >
                   Dining &amp; Lounge Chairs
@@ -80,7 +99,7 @@ export function Footer({ onSelectCategory, onDownloadCatalogue }: FooterProps) {
               <li>
                 <button
                   type="button"
-                  onClick={() => openCategory('beds')}
+                  onClick={() => onSelectCategory('beds')}
                   style={{ background: 'none', border: 'none', padding: 0, color: 'inherit', fontSize: 'inherit' }}
                 >
                   King &amp; Queen Size Beds
@@ -89,7 +108,7 @@ export function Footer({ onSelectCategory, onDownloadCatalogue }: FooterProps) {
               <li>
                 <button
                   type="button"
-                  onClick={() => openCategory('almirahs')}
+                  onClick={() => onSelectCategory('almirahs')}
                   style={{ background: 'none', border: 'none', padding: 0, color: 'inherit', fontSize: 'inherit' }}
                 >
                   Heritage Wooden Almirahs
@@ -98,7 +117,7 @@ export function Footer({ onSelectCategory, onDownloadCatalogue }: FooterProps) {
               <li>
                 <button
                   type="button"
-                  onClick={() => openCategory('lamps')}
+                  onClick={() => onSelectCategory('lamps')}
                   style={{ background: 'none', border: 'none', padding: 0, color: 'inherit', fontSize: 'inherit' }}
                 >
                   Chandeliers &amp; Pendants
@@ -107,7 +126,7 @@ export function Footer({ onSelectCategory, onDownloadCatalogue }: FooterProps) {
               <li>
                 <button
                   type="button"
-                  onClick={() => openCategory('lamps')}
+                  onClick={() => onSelectCategory('lamps')}
                   style={{ background: 'none', border: 'none', padding: 0, color: 'inherit', fontSize: 'inherit' }}
                 >
                   Alabaster &amp; Floor Lamps
@@ -117,27 +136,51 @@ export function Footer({ onSelectCategory, onDownloadCatalogue }: FooterProps) {
           </div>
 
           <div>
-            <h4 className="footer-heading">Trade &amp; Craft</h4>
+            <h4 className="footer-heading">Atelier &amp; Contact</h4>
             <ul className="footer-links">
               <li>
-                <a href="#manufacturing-facility">Manufacturing Facility</a>
+                <button
+                  type="button"
+                  onClick={() => onNavigateHome('manufacturing-facility')}
+                  style={{ background: 'none', border: 'none', padding: 0, color: 'inherit', fontSize: 'inherit' }}
+                >
+                  Manufacturing Facility
+                </button>
               </li>
               <li>
-                <a href="#comfort-splendor">Comfort &amp; Splendor</a>
+                <button
+                  type="button"
+                  onClick={() => onNavigateHome('comfort-splendor')}
+                  style={{ background: 'none', border: 'none', padding: 0, color: 'inherit', fontSize: 'inherit' }}
+                >
+                  Comfort &amp; Splendor
+                </button>
               </li>
               <li>
-                <a href="#craft-details">Craftsmanship &amp; B2B Specs</a>
+                <button
+                  type="button"
+                  onClick={() => onNavigateHome('craft-details')}
+                  style={{ background: 'none', border: 'none', padding: 0, color: 'inherit', fontSize: 'inherit' }}
+                >
+                  Craftsmanship &amp; Specs
+                </button>
               </li>
               <li>
-                <a href="#trade-enquiry">Architects &amp; Hospitality</a>
+                <button
+                  type="button"
+                  onClick={onOpenContactPage}
+                  style={{ background: 'none', border: 'none', padding: 0, color: 'inherit', fontSize: 'inherit' }}
+                >
+                  Contact &amp; Location Map
+                </button>
               </li>
             </ul>
           </div>
         </div>
 
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} The Kadamb B2B Atelier. Informative Trade Portal.</span>
-          <span>No Online Retail Pricing • Trade &amp; Wholesale Enquiries Only</span>
+          <span>© {new Date().getFullYear()} The Kadamb Atelier. Informative Catalogue Portal.</span>
+          <span>No Online Retail Pricing • {CONTACT_INFO.phoneDisplay}</span>
         </div>
       </div>
     </footer>

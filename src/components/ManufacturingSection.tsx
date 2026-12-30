@@ -1,4 +1,5 @@
 import { ArrowUpRight, CheckCircle2, Factory, Flame, Hammer, PackageCheck } from 'lucide-react';
+import { CONTACT_INFO } from '../data/contactInfo';
 
 export function ManufacturingSection() {
   return (
@@ -7,11 +8,12 @@ export function ManufacturingSection() {
         <div className="split-grid" style={{ marginBottom: '42px' }}>
           <div>
             <p className="eyebrow">Production Infrastructure</p>
-            <h2 className="section-heading">Our B2B Manufacturing Facility</h2>
+            <h2 className="section-heading">Our Manufacturing Facility</h2>
             <p className="section-subtitle">
-              From seasoned timber selection in Jodhpur &amp; Shekhawati to handcrafted solid brass
-              lighting assembly in Moradabad &amp; Jaipur, our integrated manufacturing units give
-              architects, hotels, and retail buyers strict batch consistency at scale.
+              Anchored at {CONTACT_INFO.shortAddress} alongside our traditional Rajasthan and
+              Moradabad craft hubs, our integrated manufacturing units deliver strict batch
+              consistency across solid wood furniture, heritage almirahs, and decorative brass
+              lighting.
             </p>
 
             <ul className="detail-list">
@@ -33,8 +35,8 @@ export function ManufacturingSection() {
               </li>
             </ul>
 
-            <a href="#trade-enquiry" className="btn btn-primary">
-              Schedule Factory Tour / Sample Kit
+            <a href="#contact" className="btn btn-primary">
+              Schedule Factory Visit / Sample Kit
               <ArrowUpRight size={15} color="#d7be84" />
             </a>
           </div>
@@ -51,14 +53,14 @@ export function ManufacturingSection() {
               <div className="facility-photo-sub">
                 <img
                   src="/images/cat-almirah.jpg"
-                  alt="Finished solid wood almirah off the Shekhawati carpentry line"
+                  alt="Finished solid wood almirah off the carpentry line"
                   loading="lazy"
                 />
               </div>
               <div className="facility-photo-sub">
                 <img
                   src="/images/prod-dining-table.jpg"
-                  alt="Completed solid teak dining set inspected before B2B dispatch"
+                  alt="Completed solid teak dining set inspected before dispatch"
                   loading="lazy"
                 />
               </div>
@@ -115,8 +117,8 @@ export function ManufacturingSection() {
         <div className="facility-assurance-strip">
           <CheckCircle2 size={17} color="#8f6b28" />
           <span>
-            Direct manufacturer-to-business supply — consistent finish codes across Tables, Chairs,
-            Beds, Almirahs &amp; Lamps.
+            Factory Address: {CONTACT_INFO.address} — Direct factory-grade finish consistency across
+            Tables, Chairs, Beds, Almirahs &amp; Lamps.
           </span>
         </div>
       </div>

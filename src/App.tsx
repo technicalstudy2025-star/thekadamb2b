@@ -5,6 +5,7 @@ import { HeroSection } from './components/HeroSection';
 import { CategorySlider } from './components/CategorySlider';
 import { CategoryShowcaseSection } from './components/CategoryShowcaseSection';
 import { CategoryPageView } from './components/CategoryPageView';
+import { ContactPageView } from './components/ContactPageView';
 import { EditorialDetails } from './components/EditorialDetails';
 import { ManufacturingSection } from './components/ManufacturingSection';
 import { CatalogueBanner } from './components/CatalogueBanner';
@@ -17,6 +18,7 @@ import { detectAutomatedClient, recordAndCheckBurstLimit } from './utils/botShie
 
 export function App() {
   const [activeCategoryPage, setActiveCategoryPage] = useState<string | null>(null);
+  const [activeContactPage, setActiveContactPage] = useState<boolean>(false);
   const [activeSubcategory, setActiveSubcategory] = useState<string>('all');
   const [blockedReason, setBlockedReason] = useState<string | null>(null);
 
@@ -30,14 +32,21 @@ export function App() {
   useEffect(() => {
     const syncFromHash = () => {
       const hash = window.location.hash;
+      if (hash === '#contact-page') {
+        setActiveContactPage(true);
+        setActiveCategoryPage(null);
+        return;
+      }
       if (hash.startsWith('#category=')) {
         const catId = hash.replace('#category=', '').split('&')[0];
         const exists = CATEGORY_TREE.some((c) => c.id === catId);
         if (exists) {
+          setActiveContactPage(false);
           setActiveCategoryPage(catId);
           return;
         }
       }
+      setActiveContactPage(false);
       setActiveCategoryPage(null);
     };
     syncFromHash();
@@ -46,16 +55,28 @@ export function App() {
   }, []);
 
   const handleOpenCategoryPage = (categoryId: string, subcategoryId?: string) => {
+    setActiveContactPage(false);
     setActiveCategoryPage(categoryId);
     setActiveSubcategory(subcategoryId ?? 'all');
     window.history.pushState(null, '', `#category=${categoryId}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleOpenContactPage = () => {
+    setActiveCategoryPage(null);
+    setActiveContactPage(true);
+    window.history.pushState(null, '', '#contact-page');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleNavigateHome = (sectionId?: string) => {
     setActiveCategoryPage(null);
+    setActiveContactPage(false);
     setActiveSubcategory('all');
-    if (window.location.hash.startsWith('#category=')) {
+    if (
+      window.location.hash.startsWith('#category=') ||
+      window.location.hash === '#contact-page'
+    ) {
       window.history.pushState(null, '', '#top');
     }
     window.setTimeout(() => {
@@ -76,20 +97,19 @@ export function App() {
       return;
     }
     const link = document.createElement('a');
-    link.href = '/the-kadamb-b2b-catalogue.pdf';
-    link.download = 'The-Kadamb-B2B-Catalogue-2026.pdf';
+    link.href = '/the-kadamb-catalogue.pdf';
+    link.download = 'The-Kadamb-Catalogue-2026.pdf';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
   };
 
-  // Automatically drop/block flagged bot or continuous flood sessions (zero math puzzle)
   if (blockedReason) {
     return (
       <div className="bot-gate-overlay">
         <div className="bot-gate-card">
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '20px' }}>
-            <KadambLogo />
+            <KadambLogo size="lg" />
           </div>
           <div
             style={{
@@ -111,7 +131,7 @@ export function App() {
             Automated or Flood Traffic Blocked
           </h1>
           <p style={{ color: 'var(--ink-grey)', fontSize: '14px', margin: 0 }}>
-            {blockedReason} Repeated continuous requests are restricted to protect The Kadamb B2B
+            {blockedReason} Repeated continuous requests are restricted to protect The Kadamb
             portal.
           </p>
         </div>
@@ -123,16 +143,21 @@ export function App() {
     ? CATEGORY_TREE.find((c) => c.id === activeCategoryPage) ?? null
     : null;
 
+  const activeNavKey = activeContactPage ? 'contact' : activeCategoryPage;
+
   return (
     <div className="app-shell">
       <Header
-        activeCategoryPage={activeCategoryPage}
+        activePage={activeNavKey}
         onNavigateHome={handleNavigateHome}
         onOpenCategoryPage={(catId) => handleOpenCategoryPage(catId)}
+        onOpenContactPage={handleOpenContactPage}
         onDownloadCatalogue={handleDownloadCatalogue}
       />
 
-      {selectedGroup ? (
+      {activeContactPage ? (
+        <ContactPageView onBackHome={() => handleNavigateHome('top')} />
+      ) : selectedGroup ? (
         <CategoryPageView
           group={selectedGroup}
           activeSubcategory={activeSubcategory}
@@ -159,12 +184,14 @@ export function App() {
           <EditorialDetails onDownloadCatalogue={handleDownloadCatalogue} />
           <ManufacturingSection />
           <CatalogueBanner onDownloadCatalogue={handleDownloadCatalogue} />
-          <TradeEnquiry />
+          <TradeEnquiry sectionId="contact" tone="grey" />
         </main>
       )}
 
       <Footer
         onSelectCategory={(catId) => handleOpenCategoryPage(catId)}
+        onNavigateHome={handleNavigateHome}
+        onOpenContactPage={handleOpenContactPage}
         onDownloadCatalogue={handleDownloadCatalogue}
       />
       <WhatsAppFloat />

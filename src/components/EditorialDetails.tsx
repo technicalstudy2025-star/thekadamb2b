@@ -86,7 +86,7 @@ export function EditorialDetails({ onDownloadCatalogue }: EditorialDetailsProps)
               </li>
             </ul>
 
-            <a href="#trade-enquiry" className="btn btn-primary">
+            <a href="#contact" className="btn btn-primary">
               Request Lighting Lookbook
               <ArrowUpRight size={15} color="#d7be84" />
             </a>
@@ -102,14 +102,14 @@ export function EditorialDetails({ onDownloadCatalogue }: EditorialDetailsProps)
         </div>
       </section>
 
-      {/* Complete B2B Craftsmanship & Trade Details */}
+      {/* Complete Craftsmanship & Trade Details */}
       <section id="craft-details" className="section section-white">
         <div className="container">
           <div className="split-grid" style={{ marginBottom: '44px' }}>
             <div>
               <p className="eyebrow">Inside The Kadamb Atelier</p>
               <h2 className="section-heading">
-                Built Exclusively for B2B Volume, Quality &amp; Custom Scale
+                Built Exclusively for Volume, Quality &amp; Custom Scale
               </h2>
               <p className="section-subtitle">
                 Unlike retail storefronts, The Kadamb operates as a direct manufacturing and

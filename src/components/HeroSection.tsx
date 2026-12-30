@@ -11,21 +11,21 @@ export function HeroSection({ onDownloadCatalogue }: HeroSectionProps) {
         <div>
           <div className="hero-offer-badge">
             <Sparkles size={13} />
-            <span>Seasonal B2B Privilege — Bulk Trade Discounts</span>
+            <span>Seasonal Trade Privilege — Bulk &amp; Project Discounts</span>
           </div>
 
           <h1 className="hero-title">
             Architectural Woodcraft{' '}
-            <span className="hero-title-accent">&amp; Luminous Interiors</span> for Trade Partners
+            <span className="hero-title-accent">&amp; Luminous Interiors</span> for Modern Spaces
           </h1>
 
           <p className="hero-desc">
             Curated solid Sheesham, seasoned teak, heritage almirahs, and handcrafted decorative
             lighting built for luxury hotels, interior architects, resorts, and flagship retail
-            showrooms — strictly B2B with zero online retail pricing.
+            showrooms — strictly informative catalogue with zero online retail pricing.
           </p>
 
-          <div className="hero-offer-card" aria-label="B2B Trade Volume Discounts">
+          <div className="hero-offer-card" aria-label="Volume Discount Slabs">
             <div className="offer-tier">
               <span className="offer-tier-label">Studio &amp; Boutique</span>
               <span className="offer-tier-value">Up to 25% Off</span>
@@ -62,7 +62,7 @@ export function HeroSection({ onDownloadCatalogue }: HeroSectionProps) {
               alt="Sunlit luxury showroom featuring solid wood coffee table, linen seating, and brass chandelier"
             />
             <div className="hero-frame-tag">
-              <span>2026–27 Trade Atelier</span>
+              <span>2026–27 Collection</span>
               Furniture, Heritage Almirahs &amp; Architectural Lamps
             </div>
           </div>

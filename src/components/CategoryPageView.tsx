@@ -70,7 +70,7 @@ export function CategoryPageView({
             </div>
 
             <div className="category-hero-media">
-              <img src={group.image} alt={`${group.label} B2B showcase`} />
+              <img src={group.image} alt={`${group.label} showcase`} />
             </div>
           </div>
         </div>

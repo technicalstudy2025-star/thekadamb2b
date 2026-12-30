@@ -35,7 +35,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self';"
+          "value": "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; frame-src https://maps.google.com https://www.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';"
         }
       ]
     },
@@ -51,7 +51,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|assets/|images/|the-kadamb-b2b-catalogue\\.pdf).*)",
+      "source": "/((?!api/|assets/|images/|the-kadamb-catalogue\\.pdf).*)",
       "destination": "/index.html"
     }
   ]

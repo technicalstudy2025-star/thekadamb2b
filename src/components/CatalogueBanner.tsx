@@ -10,12 +10,12 @@ export function CatalogueBanner({ onDownloadCatalogue }: CatalogueBannerProps) {
       <div className="container">
         <div className="catalogue-banner">
           <div>
-            <p className="eyebrow">2026–27 Digital Trade Edition</p>
-            <h2 className="section-heading">Download The Kadamb B2B Master Catalogue</h2>
+            <p className="eyebrow">2026–27 Digital Catalogue Edition</p>
+            <h2 className="section-heading">Download The Kadamb Master Catalogue</h2>
             <p className="section-subtitle">
               Access our complete category index — Tables (Bedside, Dining, Coffee, Console,
               Study), Chairs, King &amp; Queen Beds, Heritage Almirahs, and Decorative Lamps —
-              prepared cleanly for client presentations and trade procurement teams.
+              prepared cleanly for client presentations and project procurement teams.
             </p>
           </div>
 
@@ -29,7 +29,7 @@ export function CatalogueBanner({ onDownloadCatalogue }: CatalogueBannerProps) {
                 size={13}
                 style={{ display: 'inline', verticalAlign: '-2px', marginRight: '5px' }}
               />
-              Instant PDF Download • Informative B2B Edition (No Retail Prices)
+              Instant PDF Download • Informative Catalogue Edition (No Retail Prices)
             </span>
           </div>
         </div>

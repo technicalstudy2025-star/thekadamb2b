@@ -3,16 +3,18 @@ import { ArrowUpRight, Download, Menu, X } from 'lucide-react';
 import { KadambLogo } from './Logo';
 
 interface HeaderProps {
-  activeCategoryPage: string | null;
+  activePage: string | null;
   onNavigateHome: (sectionId?: string) => void;
   onOpenCategoryPage: (categoryId: string) => void;
+  onOpenContactPage: () => void;
   onDownloadCatalogue: () => void;
 }
 
 export function Header({
-  activeCategoryPage,
+  activePage,
   onNavigateHome,
   onOpenCategoryPage,
+  onOpenContactPage,
   onDownloadCatalogue,
 }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -31,41 +33,41 @@ export function Header({
           aria-label="The Kadamb Home"
           style={{ background: 'transparent', border: 'none', padding: 0, textAlign: 'left' }}
         >
-          <KadambLogo />
+          <KadambLogo size="md" />
         </button>
 
         <nav className="header-nav" aria-label="Primary Navigation">
           <button
             type="button"
-            className={`nav-link ${activeCategoryPage === 'tables' ? 'active' : ''}`}
+            className={`nav-link ${activePage === 'tables' ? 'active' : ''}`}
             onClick={() => onOpenCategoryPage('tables')}
           >
             Tables
           </button>
           <button
             type="button"
-            className={`nav-link ${activeCategoryPage === 'chairs' ? 'active' : ''}`}
+            className={`nav-link ${activePage === 'chairs' ? 'active' : ''}`}
             onClick={() => onOpenCategoryPage('chairs')}
           >
             Chairs
           </button>
           <button
             type="button"
-            className={`nav-link ${activeCategoryPage === 'beds' ? 'active' : ''}`}
+            className={`nav-link ${activePage === 'beds' ? 'active' : ''}`}
             onClick={() => onOpenCategoryPage('beds')}
           >
             Beds
           </button>
           <button
             type="button"
-            className={`nav-link ${activeCategoryPage === 'almirahs' ? 'active' : ''}`}
+            className={`nav-link ${activePage === 'almirahs' ? 'active' : ''}`}
             onClick={() => onOpenCategoryPage('almirahs')}
           >
             Almirahs
           </button>
           <button
             type="button"
-            className={`nav-link ${activeCategoryPage === 'lamps' ? 'active' : ''}`}
+            className={`nav-link ${activePage === 'lamps' ? 'active' : ''}`}
             onClick={() => onOpenCategoryPage('lamps')}
           >
             Lamps &amp; Lighting
@@ -76,6 +78,13 @@ export function Header({
             onClick={() => onNavigateHome('manufacturing-facility')}
           >
             Manufacturing Facility
+          </button>
+          <button
+            type="button"
+            className={`nav-link ${activePage === 'contact' ? 'active' : ''}`}
+            onClick={onOpenContactPage}
+          >
+            Contact
           </button>
         </nav>
 
@@ -92,10 +101,10 @@ export function Header({
           </button>
           <button
             type="button"
-            onClick={() => onNavigateHome('trade-enquiry')}
+            onClick={onOpenContactPage}
             className="btn btn-primary btn-sm"
           >
-            Trade Desk
+            Contact Us
             <ArrowUpRight size={14} color="#d7be84" />
           </button>
         </div>
@@ -163,9 +172,9 @@ export function Header({
           type="button"
           className="nav-link"
           style={{ textAlign: 'left' }}
-          onClick={() => handleNavClick(() => onNavigateHome('trade-enquiry'))}
+          onClick={() => handleNavClick(onOpenContactPage)}
         >
-          B2B Trade Desk
+          Contact Us
         </button>
         <button
           type="button"
@@ -173,7 +182,7 @@ export function Header({
           className="btn btn-gold"
         >
           <Download size={15} />
-          Download B2B Catalogue PDF
+          Download Catalogue PDF
         </button>
       </div>
     </header>
