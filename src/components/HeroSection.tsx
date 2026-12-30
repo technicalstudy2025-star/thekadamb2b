@@ -19,29 +19,11 @@ export function HeroSection({ onDownloadCatalogue }: HeroSectionProps) {
             <span className="hero-title-accent">&amp; Luminous Interiors</span> for Modern Spaces
           </h1>
 
-          <p className="hero-desc">
+          <p className="hero-desc" style={{ marginBottom: '30px' }}>
             Curated solid Sheesham, seasoned teak, heritage almirahs, and handcrafted decorative
             lighting built for luxury hotels, interior architects, resorts, and flagship retail
             showrooms — strictly informative catalogue with zero online retail pricing.
           </p>
-
-          <div className="hero-offer-card" aria-label="Volume Discount Slabs">
-            <div className="offer-tier">
-              <span className="offer-tier-label">Studio &amp; Boutique</span>
-              <span className="offer-tier-value">Up to 25% Off</span>
-              <span className="offer-tier-note">Architect &amp; Designer Slab</span>
-            </div>
-            <div className="offer-tier">
-              <span className="offer-tier-label">Hospitality Bulk</span>
-              <span className="offer-tier-value">Up to 32% Off</span>
-              <span className="offer-tier-note">Multi-Suite Volume Offer</span>
-            </div>
-            <div className="offer-tier">
-              <span className="offer-tier-label">Custom Turnkey</span>
-              <span className="offer-tier-value">Up to 38% Off</span>
-              <span className="offer-tier-note">Wholesale Contract Tier</span>
-            </div>
-          </div>
 
           <div className="hero-actions">
             <button type="button" onClick={onDownloadCatalogue} className="btn btn-gold">

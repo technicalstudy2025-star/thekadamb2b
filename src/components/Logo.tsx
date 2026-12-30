@@ -22,7 +22,6 @@ export function KadambLogo({ className, size = 'md' }: LogoProps) {
       </span>
       <span className="brand-wordmark">
         <span className="brand-name">{CONTACT_INFO.brandName}</span>
-        <span className="brand-tagline">{CONTACT_INFO.tagline}</span>
       </span>
     </span>
   );
